@@ -25,4 +25,15 @@ public interface ApiService {
     Call<List<ReservaResponse>> obtenerReservas(
             @Header("Authorization") String token
     );
+
+    @GET("api/salas/")
+    Call<List<SalaResponse>> obtenerSalas(
+            @Header("Authorization") String token
+    );
+
+    @POST("api/reservas/")
+    Call<ReservaResponse> crearReserva(
+            @Header("Authorization") String token,
+            @Body ReservaRequest reserva
+    );
 }
