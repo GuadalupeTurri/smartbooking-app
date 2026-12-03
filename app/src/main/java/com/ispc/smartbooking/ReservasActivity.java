@@ -5,8 +5,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -35,6 +37,16 @@ public class ReservasActivity extends AppCompatActivity {
         txtDescripcionReservas = findViewById(R.id.txtDescripcionReservas);
 
         rvReservas.setLayoutManager(new LinearLayoutManager(this));
+
+        Button btnNuevaReserva = findViewById(R.id.btnNuevaReserva);
+
+        btnNuevaReserva.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    ReservasActivity.this,
+                    NuevaReservaActivity.class
+            );
+            startActivity(intent);
+        });
 
         apiService = ApiClient.getClient().create(ApiService.class);
 
@@ -115,4 +127,3 @@ public class ReservasActivity extends AppCompatActivity {
                 });
     }
 }
-
