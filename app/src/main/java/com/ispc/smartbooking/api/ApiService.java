@@ -1,8 +1,12 @@
 
 package com.ispc.smartbooking.api;
 
+import java.util.List;
+
 import retrofit2.Call;
 import retrofit2.http.Body;
+import retrofit2.http.GET;
+import retrofit2.http.Header;
 import retrofit2.http.POST;
 
 public interface ApiService {
@@ -16,5 +20,9 @@ public interface ApiService {
     Call<LoginResponse> iniciarSesion(
             @Body LoginRequest login
     );
-}
 
+    @GET("api/reservas/")
+    Call<List<ReservaResponse>> obtenerReservas(
+            @Header("Authorization") String token
+    );
+}

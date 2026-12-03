@@ -6,8 +6,8 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiClient {
 
-    private static final String BASE_URL = "https://smartbooking-backend-production.up.railway.app/";
-
+    private static final String BASE_URL =
+            "https://smartbooking-backend-production.up.railway.app/";
 
     private static Retrofit retrofit;
 
@@ -23,3 +23,4 @@ public class ApiClient {
         return retrofit;
     }
 }
+
