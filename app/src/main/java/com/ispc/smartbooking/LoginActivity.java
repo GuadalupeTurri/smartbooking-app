@@ -1,3 +1,4 @@
+
 package com.ispc.smartbooking;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -49,7 +50,9 @@ public class LoginActivity extends AppCompatActivity {
         String password = edtContrasena.getText().toString();
 
         if (email.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Completá todos los campos", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this,
+                    "Completá todos los campos",
+                    Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -62,7 +65,8 @@ public class LoginActivity extends AppCompatActivity {
         apiService.iniciarSesion(login).enqueue(new Callback<LoginResponse>() {
 
             @Override
-            public void onResponse(Call<LoginResponse> call, Response<LoginResponse> response) {
+            public void onResponse(Call<LoginResponse> call,
+                                   Response<LoginResponse> response) {
 
                 btnIngresar.setEnabled(true);
 
@@ -96,8 +100,19 @@ public class LoginActivity extends AppCompatActivity {
                     finish();
 
                 } else {
+
+                    String error = "Error al iniciar sesión. Código: " + response.code();
+
+                    try {
+                        if (response.errorBody() != null) {
+                            error += "\n" + response.errorBody().string();
+                        }
+                    } catch (Exception e) {
+                        error += "\nNo se pudo leer el error";
+                    }
+
                     Toast.makeText(LoginActivity.this,
-                            "Correo o contraseña incorrectos",
+                            error,
                             Toast.LENGTH_LONG).show();
                 }
             }

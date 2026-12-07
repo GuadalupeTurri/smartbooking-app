@@ -36,4 +36,9 @@ public interface ApiService {
             @Header("Authorization") String token,
             @Body ReservaRequest reserva
     );
+
+    @GET("api/usuarios/perfil/")
+    Call<PerfilResponse> obtenerPerfil(
+            @Header("Authorization") String token
+    );
 }

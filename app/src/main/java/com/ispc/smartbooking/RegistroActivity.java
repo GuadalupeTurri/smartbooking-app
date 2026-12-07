@@ -14,6 +14,8 @@ import com.ispc.smartbooking.api.ApiService;
 import com.ispc.smartbooking.api.RegistroRequest;
 import com.ispc.smartbooking.api.RegistroResponse;
 
+import java.io.IOException;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -42,7 +44,10 @@ public class RegistroActivity extends AppCompatActivity {
         btnRegistrarse.setOnClickListener(v -> registrarUsuario());
 
         txtVolverLogin.setOnClickListener(v -> {
-            Intent intent = new Intent(RegistroActivity.this, LoginActivity.class);
+            Intent intent = new Intent(
+                    RegistroActivity.this,
+                    LoginActivity.class
+            );
             startActivity(intent);
             finish();
         });
@@ -71,47 +76,72 @@ public class RegistroActivity extends AppCompatActivity {
                 contrasena
         );
 
-        ApiService apiService = ApiClient.getClient().create(ApiService.class);
+        ApiService apiService =
+                ApiClient.getClient().create(ApiService.class);
 
         btnRegistrarse.setEnabled(false);
 
-        apiService.registrarUsuario(registro).enqueue(new Callback<RegistroResponse>() {
+        apiService.registrarUsuario(registro)
+                .enqueue(new Callback<RegistroResponse>() {
 
-            @Override
-            public void onResponse(Call<RegistroResponse> call,
-                                   Response<RegistroResponse> response) {
+                    @Override
+                    public void onResponse(
+                            Call<RegistroResponse> call,
+                            Response<RegistroResponse> response) {
 
-                btnRegistrarse.setEnabled(true);
+                        btnRegistrarse.setEnabled(true);
 
-                if (response.isSuccessful()) {
+                        if (response.isSuccessful()) {
 
-                    Toast.makeText(RegistroActivity.this,
-                            "¡Registro exitoso! Ya podés iniciar sesión.",
-                            Toast.LENGTH_LONG).show();
+                            Toast.makeText(
+                                    RegistroActivity.this,
+                                    "¡Registro exitoso! Ya podés iniciar sesión.",
+                                    Toast.LENGTH_LONG
+                            ).show();
 
-                    Intent intent = new Intent(RegistroActivity.this, LoginActivity.class);
-                    startActivity(intent);
-                    finish();
+                            Intent intent = new Intent(
+                                    RegistroActivity.this,
+                                    LoginActivity.class
+                            );
 
-                } else {
+                            startActivity(intent);
+                            finish();
 
-                    Toast.makeText(RegistroActivity.this,
-                            "No se pudo realizar el registro. Verificá los datos.",
-                            Toast.LENGTH_LONG).show();
-                }
-            }
+                        } else {
 
-            @Override
-            public void onFailure(Call<RegistroResponse> call, Throwable t) {
+                            String detalle = "Error " + response.code();
 
-                btnRegistrarse.setEnabled(true);
+                            try {
+                                if (response.errorBody() != null) {
+                                    detalle += ": " +
+                                            response.errorBody().string();
+                                }
+                            } catch (IOException e) {
+                                detalle += ". No se pudo leer el detalle.";
+                            }
 
-                Toast.makeText(RegistroActivity.this,
-                        "Error de conexión: " + t.getMessage(),
-                        Toast.LENGTH_LONG).show();
-            }
-        });
+                            Toast.makeText(
+                                    RegistroActivity.this,
+                                    detalle,
+                                    Toast.LENGTH_LONG
+                            ).show();
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(
+                            Call<RegistroResponse> call,
+                            Throwable t) {
+
+                        btnRegistrarse.setEnabled(true);
+
+                        Toast.makeText(
+                                RegistroActivity.this,
+                                "Error de conexión: " + t.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                });
     }
 }
-
 

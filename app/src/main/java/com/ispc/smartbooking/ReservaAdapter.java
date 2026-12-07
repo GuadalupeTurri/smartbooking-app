@@ -1,6 +1,7 @@
 
 package com.ispc.smartbooking;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -24,6 +25,7 @@ public class ReservaAdapter extends RecyclerView.Adapter<ReservaAdapter.ReservaV
     @NonNull
     @Override
     public ReservaViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+
         View vista = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_reserva, parent, false);
 
@@ -32,12 +34,28 @@ public class ReservaAdapter extends RecyclerView.Adapter<ReservaAdapter.ReservaV
 
     @Override
     public void onBindViewHolder(@NonNull ReservaViewHolder holder, int position) {
+
         ReservaResponse reserva = reservas.get(position);
 
         holder.txtSala.setText("Sala #" + reserva.getSala());
         holder.txtFechaInicio.setText("Inicio: " + reserva.getFecha_inicio());
         holder.txtFechaFin.setText("Fin: " + reserva.getFecha_fin());
         holder.txtEstado.setText("Estado: " + reserva.getEstado());
+
+        holder.itemView.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    holder.itemView.getContext(),
+                    ReservaDetalleActivity.class
+            );
+
+            intent.putExtra("sala", "Sala #" + reserva.getSala());
+            intent.putExtra("fecha_inicio", reserva.getFecha_inicio());
+            intent.putExtra("fecha_fin", reserva.getFecha_fin());
+            intent.putExtra("estado", reserva.getEstado());
+
+            holder.itemView.getContext().startActivity(intent);
+        });
     }
 
     @Override
