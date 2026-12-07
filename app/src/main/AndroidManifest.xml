@@ -28,6 +28,18 @@
             android:exported="false" />
 
         <activity
+            android:name=".PerfilActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ReservaDetalleActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ContactoActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".LoginActivity"
             android:exported="false" />
 
