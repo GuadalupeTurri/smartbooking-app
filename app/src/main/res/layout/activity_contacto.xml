@@ -2,7 +2,8 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F6FA">
+    android:background="#F4F6FA"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,48 +14,98 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#263A59"
-            android:gravity="center"
-            android:padding="24dp"
             android:text="Contacto"
-            android:textColor="#FFFFFF"
-            android:textSize="26sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="30dp"
-            android:text="SmartBooking Solutions"
             android:textColor="#263A59"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:textSize="28sp"
+            android:textStyle="bold"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:text="¿Necesitás ayuda? Estamos para asesorarte."
-            android:textColor="#555555"
-            android:textSize="17sp" />
+            android:layout_marginTop="8dp"
+            android:text="Estamos para ayudarte"
+            android:textColor="#777F91"
+            android:textSize="15sp"/>
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="25dp"
-            android:text="Servicio de reservas de espacios de coworking."
-            android:textColor="#555555"
-            android:textSize="16sp" />
+            android:layout_marginTop="28dp"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="22dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="SmartBooking Solutions"
+                android:textColor="#263A59"
+                android:textSize="22sp"
+                android:textStyle="bold"/>
+
+            <View
+                android:layout_width="48dp"
+                android:layout_height="4dp"
+                android:layout_marginTop="14dp"
+                android:background="#526985"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="¿Necesitás ayuda?"
+                android:textColor="#263A59"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Estamos para asesorarte y acompañarte en la gestión de tus reservas."
+                android:textColor="#777F91"
+                android:textSize="16sp"
+                android:lineSpacingExtra="5dp"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="22dp"
+                android:background="#E1E5ED"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Nuestro servicio"
+                android:textColor="#263A59"
+                android:textSize="17sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Plataforma de gestión y reservas de espacios de coworking, diseñada para facilitar la organización de tus jornadas de trabajo."
+                android:textColor="#777F91"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp"/>
+
+        </LinearLayout>
 
         <Button
             android:id="@+id/btnVolver"
             android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:layout_marginTop="35dp"
-            android:backgroundTint="#263A59"
+            android:layout_height="56dp"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/bg_button"
+            android:backgroundTint="@null"
             android:text="Volver al inicio"
-            android:textSize="16sp" />
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"/>
 
     </LinearLayout>
 
 </ScrollView>
+

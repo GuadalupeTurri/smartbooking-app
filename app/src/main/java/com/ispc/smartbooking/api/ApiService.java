@@ -41,4 +41,9 @@ public interface ApiService {
     Call<PerfilResponse> obtenerPerfil(
             @Header("Authorization") String token
     );
+
+    @GET("api/usuarios/admin/usuarios/")
+    Call<List<AdminUsuarioResponse>> obtenerUsuariosAdmin(
+            @Header("Authorization") String token
+    );
 }

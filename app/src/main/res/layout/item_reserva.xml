@@ -3,9 +3,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:layout_marginBottom="12dp"
-    android:background="#F1F3F6">
+    android:padding="18dp"
+    android:layout_marginBottom="14dp"
+    android:background="#FFFFFF"
+    android:elevation="2dp">
 
     <TextView
         android:id="@+id/txtSala"
@@ -14,33 +15,42 @@
         android:text="Sala"
         android:textColor="#263A59"
         android:textSize="18sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"/>
+
+    <View
+        android:layout_width="48dp"
+        android:layout_height="3dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="12dp"
+        android:background="#526985"/>
 
     <TextView
         android:id="@+id/txtFechaInicio"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
         android:text="Inicio:"
-        android:textColor="#333333"
-        android:textSize="14sp" />
+        android:textColor="#777F91"
+        android:textSize="14sp"
+        android:paddingBottom="6dp"/>
 
     <TextView
         android:id="@+id/txtFechaFin"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Fin:"
-        android:textColor="#333333"
-        android:textSize="14sp" />
+        android:textColor="#777F91"
+        android:textSize="14sp"
+        android:paddingBottom="10dp"/>
 
     <TextView
         android:id="@+id/txtEstado"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
         android:text="Estado:"
         android:textColor="#263A59"
         android:textStyle="bold"
-        android:textSize="14sp" />
+        android:textSize="14sp"
+        android:paddingTop="8dp"/>
 
 </LinearLayout>
+

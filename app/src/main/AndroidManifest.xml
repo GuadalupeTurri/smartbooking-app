@@ -40,7 +40,15 @@
             android:exported="false" />
 
         <activity
+            android:name=".SalaMultimediaActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".LoginActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UsuariosActivity"
             android:exported="false" />
 
         <activity

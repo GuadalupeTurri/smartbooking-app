@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F4F6FA"
-    android:padding="20dp">
+    android:padding="24dp">
 
     <TextView
         android:id="@+id/txtTituloReservas"
@@ -13,10 +13,10 @@
         android:layout_height="wrap_content"
         android:text="Mis reservas"
         android:textColor="#263A59"
-        android:textSize="27sp"
+        android:textSize="28sp"
         android:textStyle="bold"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"/>
 
     <TextView
         android:id="@+id/txtDescripcionReservas"
@@ -24,30 +24,36 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:text="Consultá y administrá tus reservas"
-        android:textColor="#666666"
+        android:textColor="#777F91"
         android:textSize="15sp"
         app:layout_constraintTop_toBottomOf="@id/txtTituloReservas"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"/>
 
     <Button
         android:id="@+id/btnNuevaReserva"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:backgroundTint="#263A59"
-        android:text="Nueva reserva"
+        android:layout_height="56dp"
+        android:layout_marginTop="26dp"
+        android:background="@drawable/bg_button"
+        android:backgroundTint="@null"
+        android:text=" +  Nueva reserva"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold"
         app:layout_constraintTop_toBottomOf="@id/txtDescripcionReservas"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvReservas"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="20dp"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp"
         app:layout_constraintTop_toBottomOf="@id/btnNuevaReserva"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
