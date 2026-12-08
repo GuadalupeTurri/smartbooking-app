@@ -2,7 +2,8 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F6FA">
+    android:background="#F4F6FA"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -16,53 +17,136 @@
             android:text="SmartBooking"
             android:textColor="#263A59"
             android:textSize="28sp"
-            android:textStyle="bold"
-            android:gravity="center"
-            android:layout_marginBottom="30dp" />
+            android:textStyle="bold"/>
 
         <TextView
-            android:id="@+id/txtTitulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Sala multimedia"
-            android:textColor="#263A59"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="20dp" />
+            android:text="Conocé nuestros espacios"
+            android:textColor="#777F91"
+            android:textSize="15sp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="26dp"/>
 
-        <TextView
-            android:id="@+id/txtDescripcion"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#333333"
-            android:textSize="17sp"
-            android:padding="12dp" />
+            android:orientation="vertical"
+            android:background="#263A59"
+            android:padding="22dp">
 
-        <TextView
-            android:id="@+id/txtEquipamiento"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="#333333"
-            android:textSize="17sp"
-            android:padding="12dp"
-            android:layout_marginTop="16dp" />
+            <TextView
+                android:id="@+id/txtTitulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sala multimedia"
+                android:textColor="#FFFFFF"
+                android:textSize="24sp"
+                android:textStyle="bold"/>
 
-        <TextView
-            android:id="@+id/txtDisponibilidad"
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Un espacio equipado para tus reuniones y presentaciones"
+                android:textColor="#E1E5ED"
+                android:textSize="14sp"
+                android:layout_marginTop="10dp"/>
+
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#263A59"
-            android:textSize="16sp"
-            android:padding="12dp"
-            android:layout_marginTop="16dp" />
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="18dp"
+            android:layout_marginTop="18dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Descripción"
+                android:textColor="#263A59"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/txtDescripcion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#777F91"
+                android:textSize="16sp"
+                android:paddingTop="10dp"
+                android:lineSpacingExtra="5dp"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="18dp"
+            android:layout_marginTop="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Equipamiento"
+                android:textColor="#263A59"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/txtEquipamiento"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#777F91"
+                android:textSize="16sp"
+                android:paddingTop="10dp"
+                android:lineSpacingExtra="5dp"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="18dp"
+            android:layout_marginTop="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Disponibilidad"
+                android:textColor="#263A59"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/txtDisponibilidad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#526985"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:paddingTop="10dp"/>
+
+        </LinearLayout>
 
         <Button
             android:id="@+id/btnVolver"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="56dp"
             android:text="Volver al inicio"
-            android:backgroundTint="#263A59"
-            android:layout_marginTop="24dp" />
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_button"
+            android:backgroundTint="@null"
+            android:layout_marginTop="24dp"/>
 
     </LinearLayout>
+
 </ScrollView>
