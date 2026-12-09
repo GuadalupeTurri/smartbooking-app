@@ -17,30 +17,37 @@
 
         <activity
             android:name=".RegistroActivity"
+            android:parentActivityName=".LoginActivity"
             android:exported="false" />
 
         <activity
             android:name=".ReservasActivity"
+            android:parentActivityName=".MainActivity"
             android:exported="false" />
 
         <activity
             android:name=".NuevaReservaActivity"
+            android:parentActivityName=".ReservasActivity"
             android:exported="false" />
 
         <activity
             android:name=".PerfilActivity"
+            android:parentActivityName=".MainActivity"
             android:exported="false" />
 
         <activity
             android:name=".ReservaDetalleActivity"
+            android:parentActivityName=".ReservasActivity"
             android:exported="false" />
 
         <activity
             android:name=".ContactoActivity"
+            android:parentActivityName=".MainActivity"
             android:exported="false" />
 
         <activity
             android:name=".SalaMultimediaActivity"
+            android:parentActivityName=".MainActivity"
             android:exported="false" />
 
         <activity
@@ -49,6 +56,7 @@
 
         <activity
             android:name=".UsuariosActivity"
+            android:parentActivityName=".MainActivity"
             android:exported="false" />
 
         <activity
@@ -62,6 +70,7 @@
 
         <activity
             android:name=".MainActivity"
+            android:parentActivityName=".LoginActivity"
             android:exported="false" />
 
     </application>

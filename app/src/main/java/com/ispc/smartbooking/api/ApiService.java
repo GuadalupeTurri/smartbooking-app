@@ -69,4 +69,17 @@ public interface ApiService {
             @Path("id") int id,
             @Body AdminUsuarioRequest datos
     );
+
+
+    @POST("api/usuarios/token/refresh/")
+    Call<RefreshResponse> renovarToken(
+            @Body RefreshRequest refresh
+    );
+
+    @POST("api/usuarios/logout/")
+    Call<Void> cerrarSesion(
+            @Header("Authorization") String token,
+            @Body RefreshRequest refresh
+    );
+
 }

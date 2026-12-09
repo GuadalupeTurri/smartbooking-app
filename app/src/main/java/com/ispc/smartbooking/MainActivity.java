@@ -13,6 +13,7 @@ import android.widget.Toast;
 import com.ispc.smartbooking.api.ApiClient;
 import com.ispc.smartbooking.api.ApiService;
 import com.ispc.smartbooking.api.PerfilResponse;
+import com.ispc.smartbooking.api.RefreshRequest;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -20,10 +21,14 @@ import retrofit2.Response;
 
 public class MainActivity extends AppCompatActivity {
 
+    private SharedPreferences preferencias;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        preferencias = getSharedPreferences("SmartBooking", MODE_PRIVATE);
 
         Button btnMisReservas = findViewById(R.id.btnMisReservas);
         Button btnReservarSala = findViewById(R.id.btnReservarSala);
@@ -31,6 +36,7 @@ public class MainActivity extends AppCompatActivity {
         Button btnContacto = findViewById(R.id.btnContacto);
         Button btnSalaMultimedia = findViewById(R.id.btnSalaMultimedia);
         Button btnAdministrarUsuarios = findViewById(R.id.btnAdministrarUsuarios);
+        Button btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
 
         btnMisReservas.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, ReservasActivity.class)));
@@ -50,13 +56,12 @@ public class MainActivity extends AppCompatActivity {
         btnAdministrarUsuarios.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, UsuariosActivity.class)));
 
+        btnCerrarSesion.setOnClickListener(v -> cerrarSesion(btnCerrarSesion));
+
         cargarRolUsuario(btnAdministrarUsuarios);
     }
 
     private void cargarRolUsuario(Button btnAdministrarUsuarios) {
-
-        SharedPreferences preferencias =
-                getSharedPreferences("SmartBooking", MODE_PRIVATE);
 
         String token = preferencias.getString("access_token", null);
 
@@ -64,8 +69,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        ApiService apiService =
-                ApiClient.getClient().create(ApiService.class);
+        ApiService apiService = ApiClient.getClient(this).create(ApiService.class);
 
         apiService.obtenerPerfil("Bearer " + token)
                 .enqueue(new Callback<PerfilResponse>() {
@@ -91,6 +95,7 @@ public class MainActivity extends AppCompatActivity {
                     public void onFailure(
                             Call<PerfilResponse> call,
                             Throwable t) {
+
                         Toast.makeText(
                                 MainActivity.this,
                                 "No se pudo verificar el rol del usuario.",
@@ -98,6 +103,64 @@ public class MainActivity extends AppCompatActivity {
                         ).show();
                     }
                 });
+    }
+
+    private void cerrarSesion(Button btnCerrarSesion) {
+
+        String accessToken = preferencias.getString("access_token", null);
+        String refreshToken = preferencias.getString("refresh_token", null);
+
+        if (accessToken == null || refreshToken == null) {
+            borrarTokensYVolverLogin();
+            return;
+        }
+
+        btnCerrarSesion.setEnabled(false);
+
+        ApiService apiService = ApiClient.getClient(this).create(ApiService.class);
+
+        apiService.cerrarSesion(
+                "Bearer " + accessToken,
+                new RefreshRequest(refreshToken)
+        ).enqueue(new Callback<Void>() {
+
+            @Override
+            public void onResponse(Call<Void> call, Response<Void> response) {
+
+                borrarTokensYVolverLogin();
+
+                Toast.makeText(
+                        MainActivity.this,
+                        "Sesión cerrada correctamente.",
+                        Toast.LENGTH_SHORT
+                ).show();
+            }
+
+            @Override
+            public void onFailure(Call<Void> call, Throwable t) {
+
+                borrarTokensYVolverLogin();
+
+                Toast.makeText(
+                        MainActivity.this,
+                        "Se cerró la sesión localmente.",
+                        Toast.LENGTH_SHORT
+                ).show();
+            }
+        });
+    }
+
+    private void borrarTokensYVolverLogin() {
+
+        preferencias.edit()
+                .remove("access_token")
+                .remove("refresh_token")
+                .apply();
+
+        Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }
 

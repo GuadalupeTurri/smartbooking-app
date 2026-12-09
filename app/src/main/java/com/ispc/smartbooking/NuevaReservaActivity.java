@@ -68,7 +68,7 @@ public class NuevaReservaActivity extends AppCompatActivity {
 
         token = preferencias.getString("access_token", null);
 
-        apiService = ApiClient.getClient().create(ApiService.class);
+        apiService = ApiClient.getClient(this).create(ApiService.class);
 
         // Detectar si se abrió para editar una reserva.
         modoEdicion = getIntent().getBooleanExtra("modo_edicion", false);

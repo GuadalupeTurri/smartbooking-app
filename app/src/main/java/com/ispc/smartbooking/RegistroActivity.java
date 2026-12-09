@@ -1,3 +1,4 @@
+
 package com.ispc.smartbooking;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,8 +14,6 @@ import com.ispc.smartbooking.api.ApiClient;
 import com.ispc.smartbooking.api.ApiService;
 import com.ispc.smartbooking.api.RegistroRequest;
 import com.ispc.smartbooking.api.RegistroResponse;
-
-import java.io.IOException;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -69,6 +68,15 @@ public class RegistroActivity extends AppCompatActivity {
             return;
         }
 
+        if (!validarContrasena(contrasena)) {
+
+            Toast.makeText(this,
+                    "La contraseña debe tener al menos 9 caracteres, "
+                            + "una letra, un número y un carácter especial.",
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
+
         RegistroRequest registro = new RegistroRequest(
                 nombre,
                 apellido,
@@ -77,7 +85,7 @@ public class RegistroActivity extends AppCompatActivity {
         );
 
         ApiService apiService =
-                ApiClient.getClient().create(ApiService.class);
+                ApiClient.getClient(this).create(ApiService.class);
 
         btnRegistrarse.setEnabled(false);
 
@@ -109,20 +117,10 @@ public class RegistroActivity extends AppCompatActivity {
 
                         } else {
 
-                            String detalle = "Error " + response.code();
-
-                            try {
-                                if (response.errorBody() != null) {
-                                    detalle += ": " +
-                                            response.errorBody().string();
-                                }
-                            } catch (IOException e) {
-                                detalle += ". No se pudo leer el detalle.";
-                            }
-
                             Toast.makeText(
                                     RegistroActivity.this,
-                                    detalle,
+                                    "No se pudo completar el registro. "
+                                            + "Verificá los datos e intentá nuevamente.",
                                     Toast.LENGTH_LONG
                             ).show();
                         }
@@ -137,11 +135,37 @@ public class RegistroActivity extends AppCompatActivity {
 
                         Toast.makeText(
                                 RegistroActivity.this,
-                                "Error de conexión: " + t.getMessage(),
+                                "No se pudo conectar con el servidor. "
+                                        + "Intentá nuevamente.",
                                 Toast.LENGTH_LONG
                         ).show();
                     }
                 });
     }
-}
 
+    private boolean validarContrasena(String contrasena) {
+
+        if (contrasena.length() < 9) {
+            return false;
+        }
+
+        boolean tieneLetra = false;
+        boolean tieneNumero = false;
+        boolean tieneCaracterEspecial = false;
+
+        for (char caracter : contrasena.toCharArray()) {
+
+            if (Character.isLetter(caracter)) {
+                tieneLetra = true;
+
+            } else if (Character.isDigit(caracter)) {
+                tieneNumero = true;
+
+            } else if (!Character.isWhitespace(caracter)) {
+                tieneCaracterEspecial = true;
+            }
+        }
+
+        return tieneLetra && tieneNumero && tieneCaracterEspecial;
+    }
+}

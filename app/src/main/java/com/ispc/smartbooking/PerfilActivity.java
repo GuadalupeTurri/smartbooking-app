@@ -33,7 +33,7 @@ public class PerfilActivity extends AppCompatActivity {
         txtEmail = findViewById(R.id.txtEmail);
         txtRol = findViewById(R.id.txtRol);
 
-        apiService = ApiClient.getClient().create(ApiService.class);
+        apiService = ApiClient.getClient(this).create(ApiService.class);
 
         cargarPerfil();
     }

@@ -57,7 +57,7 @@ public class UsuariosActivity extends AppCompatActivity {
             return;
         }
 
-        apiService = ApiClient.getClient().create(ApiService.class);
+        apiService = ApiClient.getClient(this).create(ApiService.class);
 
         cargarPerfilAdministrador();
     }

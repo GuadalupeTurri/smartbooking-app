@@ -48,7 +48,7 @@ public class ReservasActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        apiService = ApiClient.getClient().create(ApiService.class);
+        apiService = ApiClient.getClient(this).create(ApiService.class);
     }
 
     @Override
