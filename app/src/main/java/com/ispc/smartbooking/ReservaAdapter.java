@@ -49,10 +49,13 @@ public class ReservaAdapter extends RecyclerView.Adapter<ReservaAdapter.ReservaV
                     ReservaDetalleActivity.class
             );
 
+            intent.putExtra("id", reserva.getId());
+            intent.putExtra("sala_id", reserva.getSala());
             intent.putExtra("sala", "Sala #" + reserva.getSala());
             intent.putExtra("fecha_inicio", reserva.getFecha_inicio());
             intent.putExtra("fecha_fin", reserva.getFecha_fin());
             intent.putExtra("estado", reserva.getEstado());
+            intent.putExtra("motivo", reserva.getMotivo());
 
             holder.itemView.getContext().startActivity(intent);
         });
@@ -80,3 +83,4 @@ public class ReservaAdapter extends RecyclerView.Adapter<ReservaAdapter.ReservaV
         }
     }
 }
+

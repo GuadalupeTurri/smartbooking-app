@@ -49,7 +49,11 @@ public class ReservasActivity extends AppCompatActivity {
         });
 
         apiService = ApiClient.getClient().create(ApiService.class);
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
         cargarReservas();
     }
 
@@ -81,6 +85,9 @@ public class ReservasActivity extends AppCompatActivity {
 
                             List<ReservaResponse> reservas = response.body();
 
+                            ReservaAdapter adapter = new ReservaAdapter(reservas);
+                            rvReservas.setAdapter(adapter);
+
                             if (reservas.isEmpty()) {
                                 txtDescripcionReservas.setText(
                                         "Todavía no tenés reservas."
@@ -89,11 +96,6 @@ public class ReservasActivity extends AppCompatActivity {
                                 txtDescripcionReservas.setText(
                                         "Estas son tus reservas:"
                                 );
-
-                                ReservaAdapter adapter =
-                                        new ReservaAdapter(reservas);
-
-                                rvReservas.setAdapter(adapter);
                             }
 
                         } else {

@@ -10,6 +10,7 @@ public class ReservaResponse {
     private String fecha_fin;
     private String estado;
     private String creada;
+    private String motivo;
 
     public int getId() {
         return id;
@@ -38,5 +39,8 @@ public class ReservaResponse {
     public String getCreada() {
         return creada;
     }
-}
 
+    public String getMotivo() {
+        return motivo;
+    }
+}

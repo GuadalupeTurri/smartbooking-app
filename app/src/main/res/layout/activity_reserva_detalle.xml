@@ -117,9 +117,55 @@
                 android:textColor="#263A59"
                 android:textStyle="bold"
                 android:paddingTop="6dp"
+                android:paddingBottom="16dp"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E1E5ED"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Motivo de la reserva"
+                android:textColor="#777F91"
+                android:textSize="13sp"
+                android:layout_marginTop="16dp"/>
+
+            <TextView
+                android:id="@+id/txtDetalleMotivo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textColor="#263A59"
+                android:paddingTop="6dp"
                 android:paddingBottom="8dp"/>
 
         </LinearLayout>
+
+        <Button
+            android:id="@+id/btnModificar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Modificar reserva"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_button"
+            android:backgroundTint="@null"
+            android:layout_marginTop="24dp"/>
+
+        <Button
+            android:id="@+id/btnCancelar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Cancelar reserva"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_button"
+            android:backgroundTint="#C94B4B"
+            android:layout_marginTop="12dp"/>
 
         <Button
             android:id="@+id/btnVolver"
@@ -131,7 +177,8 @@
             android:textStyle="bold"
             android:background="@drawable/bg_button"
             android:backgroundTint="@null"
-            android:layout_marginTop="24dp"/>
+            android:layout_marginTop="12dp"/>
 
     </LinearLayout>
 </ScrollView>
+

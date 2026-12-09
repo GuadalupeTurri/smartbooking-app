@@ -119,7 +119,29 @@
             android:backgroundTint="@null"
             android:background="@drawable/bg_input"
             android:layout_marginTop="8dp"
-            android:layout_marginBottom="28dp"/>
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Motivo de la reserva"
+            android:textColor="#263A59"
+            android:textStyle="bold"
+            android:textSize="15sp"/>
+
+        <EditText
+            android:id="@+id/etMotivo"
+            android:layout_width="match_parent"
+            android:layout_height="110dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="28dp"
+            android:background="@drawable/bg_input"
+            android:gravity="top|start"
+            android:hint="Contanos para qué necesitás la sala..."
+            android:inputType="textCapSentences|textMultiLine"
+            android:padding="12dp"
+            android:textColor="#263A59"
+            android:textColorHint="#777F91"/>
 
         <Button
             android:id="@+id/btnConfirmarReserva"
@@ -135,4 +157,5 @@
     </LinearLayout>
 
 </ScrollView>
+
 
