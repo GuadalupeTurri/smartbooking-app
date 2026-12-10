@@ -109,6 +109,14 @@ Durante el desarrollo se utiliza la rama `develop` y ramas de funcionalidades co
 
 La rama `main` se reserva para la versión final del proyecto.
 
+## Descargar aplicación Android
+
+La versión 1.0.0 está disponible para descargar e instalar:
+
+[Descargar SmartBooking APK](https://github.com/GuadalupeTurri/smartbooking-app/releases/download/v1.0.0/app-debug.apk)
+
+También podés consultar la [página de Releases](https://github.com/GuadalupeTurri/smartbooking-app/releases).
+
 ## Repositorio
 
 https://github.com/GuadalupeTurri/smartbooking-app
