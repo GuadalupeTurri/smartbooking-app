@@ -1,4 +1,5 @@
 
+
 package com.ispc.smartbooking.api;
 
 import android.content.Context;
@@ -23,26 +24,39 @@ public class ApiClient {
             OkHttpClient cliente = new OkHttpClient.Builder()
                     .addInterceptor(chain -> {
 
-                        SharedPreferences preferencias =
-                                context.getApplicationContext()
-                                        .getSharedPreferences(
-                                                "SmartBooking",
-                                                Context.MODE_PRIVATE
-                                        );
-
-                        String token = preferencias.getString(
-                                "access_token",
-                                null
-                        );
-
                         Request original = chain.request();
+                        String ruta = original.url().encodedPath();
+
+                        // Estas solicitudes no deben enviar el token anterior.
+                        boolean requiereTokenAutomatico =
+                                !ruta.equals("/api/usuarios/login/")
+                                        && !ruta.equals("/api/usuarios/registro/")
+                                        && !ruta.equals("/api/usuarios/token/refresh/");
+
                         Request.Builder request = original.newBuilder();
 
-                        if (token != null && !token.isEmpty()) {
-                            request.header(
-                                    "Authorization",
-                                    "Bearer " + token
+                        // No reemplazar un Authorization enviado explícitamente.
+                        if (requiereTokenAutomatico
+                                && original.header("Authorization") == null) {
+
+                            SharedPreferences preferencias =
+                                    context.getApplicationContext()
+                                            .getSharedPreferences(
+                                                    "SmartBooking",
+                                                    Context.MODE_PRIVATE
+                                            );
+
+                            String token = preferencias.getString(
+                                    "access_token",
+                                    null
                             );
+
+                            if (token != null && !token.isEmpty()) {
+                                request.header(
+                                        "Authorization",
+                                        "Bearer " + token
+                                );
+                            }
                         }
 
                         return chain.proceed(request.build());

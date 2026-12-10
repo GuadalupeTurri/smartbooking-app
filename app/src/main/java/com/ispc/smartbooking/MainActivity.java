@@ -66,8 +66,11 @@ public class MainActivity extends AppCompatActivity {
         String token = preferencias.getString("access_token", null);
 
         if (token == null || token.isEmpty()) {
+            btnAdministrarUsuarios.setVisibility(View.GONE);
             return;
         }
+
+        btnAdministrarUsuarios.setVisibility(View.GONE);
 
         ApiService apiService = ApiClient.getClient(this).create(ApiService.class);
 
@@ -129,11 +132,19 @@ public class MainActivity extends AppCompatActivity {
 
                 borrarTokensYVolverLogin();
 
-                Toast.makeText(
-                        MainActivity.this,
-                        "Sesión cerrada correctamente.",
-                        Toast.LENGTH_SHORT
-                ).show();
+                if (response.isSuccessful()) {
+                    Toast.makeText(
+                            MainActivity.this,
+                            "Sesión cerrada correctamente.",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                } else {
+                    Toast.makeText(
+                            MainActivity.this,
+                            "Sesión cerrada localmente. No se pudo confirmar en el servidor.",
+                            Toast.LENGTH_LONG
+                    ).show();
+                }
             }
 
             @Override
@@ -143,8 +154,8 @@ public class MainActivity extends AppCompatActivity {
 
                 Toast.makeText(
                         MainActivity.this,
-                        "Se cerró la sesión localmente.",
-                        Toast.LENGTH_SHORT
+                        "Sesión cerrada localmente. No hubo conexión con el servidor.",
+                        Toast.LENGTH_LONG
                 ).show();
             }
         });
@@ -158,7 +169,11 @@ public class MainActivity extends AppCompatActivity {
                 .apply();
 
         Intent intent = new Intent(MainActivity.this, LoginActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        intent.setFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK |
+                        Intent.FLAG_ACTIVITY_CLEAR_TASK
+        );
+
         startActivity(intent);
         finish();
     }

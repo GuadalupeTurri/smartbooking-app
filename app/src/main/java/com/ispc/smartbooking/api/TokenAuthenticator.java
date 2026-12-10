@@ -1,5 +1,4 @@
 
-
 package com.ispc.smartbooking.api;
 
 import android.content.Context;
@@ -30,6 +29,15 @@ public class TokenAuthenticator implements Authenticator {
     @Override
     public Request authenticate(Route route, Response response) throws IOException {
 
+        String ruta = response.request().url().encodedPath();
+
+        if (ruta.equals("/api/usuarios/login/")
+                || ruta.equals("/api/usuarios/registro/")
+                || ruta.equals("/api/usuarios/token/refresh/")
+                || ruta.equals("/api/usuarios/logout/")) {
+            return null;
+        }
+
         if (responseCount(response) >= 2) {
             cerrarSesionLocal();
             return null;
@@ -37,6 +45,24 @@ public class TokenAuthenticator implements Authenticator {
 
         SharedPreferences preferencias =
                 context.getSharedPreferences("SmartBooking", Context.MODE_PRIVATE);
+
+        String tokenUsado = response.request().header("Authorization");
+
+        if (tokenUsado != null && tokenUsado.startsWith("Bearer ")) {
+            tokenUsado = tokenUsado.substring(7);
+        }
+
+        String accessActual = preferencias.getString("access_token", null);
+
+        // Si otra solicitud ya renovó el token, utilizar el nuevo.
+        if (accessActual != null
+                && !accessActual.isEmpty()
+                && !accessActual.equals(tokenUsado)) {
+
+            return response.request().newBuilder()
+                    .header("Authorization", "Bearer " + accessActual)
+                    .build();
+        }
 
         String refreshToken = preferencias.getString("refresh_token", null);
 
@@ -74,13 +100,20 @@ public class TokenAuthenticator implements Authenticator {
                     RefreshResponse.class
             );
 
-            if (datos == null || datos.getAccess() == null) {
+            if (datos == null
+                    || datos.getAccess() == null
+                    || datos.getAccess().isEmpty()
+                    || datos.getRefresh() == null
+                    || datos.getRefresh().isEmpty()) {
+
                 cerrarSesionLocal();
                 return null;
             }
 
+            // Guardar ambos tokens porque el backend renueva también el refresh.
             preferencias.edit()
                     .putString("access_token", datos.getAccess())
+                    .putString("refresh_token", datos.getRefresh())
                     .apply();
 
             return response.request().newBuilder()
