@@ -123,4 +123,4 @@ https://github.com/GuadalupeTurri/smartbooking-app
 
 ## Estado del proyecto
 
-Proyecto académico en desarrollo para la Tecnicatura Superior en Desarrollo Web y Aplicaciones Digitales.
+Versión 1.0.0 publicada. Proyecto académico desarrollado para la Tecnicatura Superior en Desarrollo Web y Aplicaciones Digitales.
